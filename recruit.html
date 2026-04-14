@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>두뇌 활력 촉진 연구 참여자 모집</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep-teal: #1a6b5a;
+    --warm-green: #2d8f6f;
+    --light-sage: #e8f5ec;
+    --cream: #fdf8f0;
+    --warm-gold: #d4a04a;
+    --gold-light: #f5e6c4;
+    --text-dark: #2c3e2e;
+    --text-mid: #4a6b52;
+    --text-light: #6b8a72;
+    --white: #ffffff;
+    --coral-accent: #e07858;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(160deg, #1a6b5a 0%, #2d8f6f 40%, #3aab82 100%);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 600px 400px at 20% 80%, rgba(212,160,74,0.15) 0%, transparent 70%),
+      radial-gradient(ellipse 500px 500px at 80% 20%, rgba(255,255,255,0.08) 0%, transparent 60%);
+  }
+
+  /* floating brain pulse circles */
+  .pulse-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,0.12);
+    animation: pulse-expand 6s ease-out infinite;
+  }
+  .pulse-ring:nth-child(1) { width: 300px; height: 300px; top: 15%; left: 10%; animation-delay: 0s; }
+  .pulse-ring:nth-child(2) { width: 200px; height: 200px; top: 60%; right: 8%; animation-delay: 2s; }
+  .pulse-ring:nth-child(3) { width: 250px; height: 250px; bottom: 10%; left: 35%; animation-delay: 4s; }
+
+  @keyframes pulse-expand {
+    0% { transform: scale(0.8); opacity: 0.6; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+    max-width: 800px;
+  }
+
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: var(--white);
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    letter-spacing: 0.05em;
+    margin-bottom: 1.8rem;
+    animation: fadeDown 0.8s ease-out;
+  }
+
+  .hero-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: clamp(2.4rem, 6vw, 3.8rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.35;
+    margin-bottom: 1.2rem;
+    animation: fadeDown 0.8s ease-out 0.15s both;
+  }
+
+  .hero-title .highlight {
+    color: var(--gold-light);
+    position: relative;
+  }
+
+  .hero-sub {
+    font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+    color: rgba(255,255,255,0.88);
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+    animation: fadeDown 0.8s ease-out 0.3s both;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--warm-gold);
+    color: var(--white);
+    font-size: 1.2rem;
+    font-weight: 700;
+    padding: 1rem 2.5rem;
+    border-radius: 60px;
+    text-decoration: none;
+    box-shadow: 0 8px 30px rgba(212,160,74,0.35);
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: fadeDown 0.8s ease-out 0.45s both;
+  }
+  .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(212,160,74,0.45); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,0.5);
+    font-size: 0.85rem;
+    animation: bounce 2s infinite;
+  }
+  .scroll-hint::after {
+    content: '▼';
+    display: block;
+    text-align: center;
+    margin-top: 0.3rem;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 900px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--warm-green);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 0.6rem;
+  }
+
+  .section-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.4;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── BENEFITS ── */
+  .benefits {
+    background: var(--white);
+  }
+
+  .benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.8rem;
+    margin-top: 2.5rem;
+  }
+
+  .benefit-card {
+    background: var(--light-sage);
+    border-radius: 20px;
+    padding: 2rem 1.8rem;
+    transition: transform 0.3s;
+  }
+  .benefit-card:hover { transform: translateY(-4px); }
+
+  .benefit-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: var(--warm-green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+  }
+
+  .benefit-card h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    color: var(--text-dark);
+  }
+
+  .benefit-card p {
+    font-size: 1rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+  }
+
+  /* ── HOW IT WORKS ── */
+  .how-section {
+    background: linear-gradient(180deg, var(--cream) 0%, var(--light-sage) 100%);
+  }
+
+  .steps {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    background: var(--white);
+    border-radius: 18px;
+    padding: 1.8rem 2rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+
+  .step-num {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--deep-teal);
+    color: var(--white);
+    font-family: 'Noto Serif KR', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .step h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .step p {
+    font-size: 1rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+  }
+
+  /* ── ELIGIBILITY ── */
+  .eligibility {
+    background: var(--white);
+  }
+
+  .eligibility-box {
+    margin-top: 2rem;
+    background: linear-gradient(135deg, var(--deep-teal), var(--warm-green));
+    border-radius: 24px;
+    padding: 2.5rem;
+    color: var(--white);
+  }
+
+  .elig-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    padding: 0.6rem 0;
+  }
+  .elig-item + .elig-item { border-top: 1px solid rgba(255,255,255,0.15); }
+
+  .elig-check {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+  }
+
+  /* ── REWARD ── */
+  .reward-section {
+    background: var(--cream);
+    text-align: center;
+  }
+
+  .reward-card {
+    display: inline-block;
+    margin-top: 2rem;
+    background: var(--white);
+    border: 3px solid var(--warm-gold);
+    border-radius: 24px;
+    padding: 2.5rem 4rem;
+    box-shadow: 0 8px 40px rgba(212,160,74,0.15);
+  }
+
+  .reward-amount {
+    font-family: 'Noto Serif KR', serif;
+    font-size: clamp(2.8rem, 6vw, 3.6rem);
+    font-weight: 900;
+    color: var(--warm-gold);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .reward-label {
+    font-size: 1.1rem;
+    color: var(--text-mid);
+  }
+
+  .reward-note {
+    margin-top: 1.2rem;
+    font-size: 0.95rem;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  /* ── CONTACT / CTA ── */
+  .contact-section {
+    background: linear-gradient(160deg, var(--deep-teal), #1a5c4d);
+    color: var(--white);
+    text-align: center;
+    padding-bottom: 4rem;
+  }
+
+  .contact-section .section-label { color: var(--gold-light); }
+  .contact-section .section-title { color: var(--white); }
+
+  .contact-info {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  .contact-item {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 16px;
+    padding: 1.5rem 2.5rem;
+    min-width: 250px;
+  }
+
+  .contact-item .label {
+    font-size: 0.85rem;
+    opacity: 0.7;
+    margin-bottom: 0.4rem;
+  }
+
+  .contact-item .value {
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+
+  .cta-bottom {
+    margin-top: 2.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--warm-gold);
+    color: var(--white);
+    font-size: 1.15rem;
+    font-weight: 700;
+    padding: 1rem 2.5rem;
+    border-radius: 60px;
+    text-decoration: none;
+    box-shadow: 0 6px 25px rgba(212,160,74,0.3);
+    transition: transform 0.3s;
+  }
+  .cta-bottom:hover { transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: #14352c;
+    color: rgba(255,255,255,0.45);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.8rem;
+    line-height: 1.7;
+  }
+
+  /* ── TRUST BAR ── */
+  .trust-bar {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .trust-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .hero-content { padding: 1.5rem; }
+    .step { flex-direction: column; gap: 0.8rem; padding: 1.4rem; }
+    .reward-card { padding: 2rem 2.5rem; }
+    .contact-item { min-width: 200px; padding: 1.2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="pulse-ring"></div>
+  <div class="pulse-ring"></div>
+  <div class="pulse-ring"></div>
+
+  <div class="hero-content">
+    <div class="badge">🧠 KIST 바이오닉스 연구센터 · 연구 참여자 모집</div>
+    <h1 class="hero-title">
+      잠들어 있는 두뇌에<br>
+      <span class="highlight">활력을 깨워보세요</span>
+    </h1>
+    <p class="hero-sub">
+      최첨단 비침습 뇌 자극 기술과<br>
+      VR을 이용한 가상현실 체험으로 인지 기능 촉진의 첫걸음을 함께합니다
+    </p>
+    <a href="#contact" class="hero-cta">
+      참여 신청하기 →
+    </a>
+    <div class="trust-bar">
+      <div class="trust-item"><span class="trust-icon">✓</span> 비침습 · 무통증</div>
+      <div class="trust-item"><span class="trust-icon">✓</span> IRB 승인 연구</div>
+      <div class="trust-item"><span class="trust-icon">✓</span> 피험비 5만원 지급</div>
+    </div>
+    <div style="margin-top:1.5rem; background:rgba(255,255,255,0.12); backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,0.2); border-radius:14px; padding:0.9rem 2rem; display:inline-block; color:rgba(255,255,255,0.9); font-size:1.05rem;">
+      📞 <strong>표성건</strong> 연구원 &nbsp;|&nbsp; <a href="tel:01064286034" style="color:#f5e6c4; text-decoration:none; font-weight:700;">010-6428-6034</a>
+    </div>
+  </div>
+  <div class="scroll-hint">자세히 알아보기</div>
+</section>
+
+<!-- ═══ BENEFITS ═══ -->
+<section class="benefits">
+  <div class="container">
+    <div class="section-label">Why Participate</div>
+    <h2 class="section-title">왜 이 연구에 참여해야 할까요?</h2>
+    <p style="font-size:1.1rem; color:var(--text-mid); line-height:1.8;">
+      나이가 들수록 뇌의 활력은 자연스럽게 감소합니다.<br>
+      <strong>TIS(경두개 간섭 자극)</strong> 기술은 두 개의 미세 전류를 이용하여
+      뇌 깊숙한 곳까지 부드럽게 자극을 전달하는 <strong>차세대 두뇌 촉진 기술</strong>입니다.
+    </p>
+
+    <div class="benefit-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">🧩</div>
+        <h3>인지력 촉진</h3>
+        <p>공간 기억력, 방향 감각 등 일상에서 중요한 인지 기능의 활성화를 돕습니다.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🛡️</div>
+        <h3>치매 예방 연구</h3>
+        <p>기억의 핵심 영역인 해마 · 내후각피질을 정밀하게 촉진하여 치매 예방 가능성을 연구합니다.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">💆</div>
+        <h3>부드러운 두뇌 케어</h3>
+        <p>피부에 가볍게 닿는 전극만으로 진행되며, 통증 없이 편안하게 받으실 수 있습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HOW IT WORKS ═══ -->
+<section class="how-section">
+  <div class="container">
+    <div class="section-label">Process</div>
+    <h2 class="section-title">참여 절차를 안내드립니다</h2>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <h3>전화 상담 및 사전 스크리닝</h3>
+          <p>간단한 전화 상담을 통해 건강 상태 및 참여 적합 여부를 확인합니다. 참여 확정 시 <strong>신분증 사본 및 통장 사본</strong>을 지참해 주세요.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <h3>KIST 방문 · 실험 안내</h3>
+          <p>KIST L3 연구동(바이오닉스 연구센터)에 방문하시면 연구진이 친절하게 실험 전 과정을 안내드립니다.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <h3>비침습 두뇌 자극 체험</h3>
+          <p>머리에 부착하는 작은 전극 패드를 통해 부드러운 뇌 자극이 진행됩니다. 자극을 받으며 인지 과제를 함께 수행하게 됩니다.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div>
+          <h3>VR 가상현실 체험 및 뇌 자극 기술 체험</h3>
+          <p>VR 기기를 착용하고 가상현실 속에서 길찾기 인지 과제를 수행합니다.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div>
+          <h3>실험 완료 및 피험비 지급</h3>
+          <p>모든 과정이 끝나면 소정의 피험비를 지급해 드립니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ELIGIBILITY ═══ -->
+<section class="eligibility">
+  <div class="container">
+    <div class="section-label">Who Can Participate</div>
+    <h2 class="section-title">이런 분을 모십니다</h2>
+
+    <div class="eligibility-box">
+      <div class="elig-item">
+        <div class="elig-check">✓</div>
+        <span>만 <strong>60세 ~ 69세</strong> 건강한 어르신</span>
+      </div>
+      <div class="elig-item">
+        <div class="elig-check">✓</div>
+        <span>뇌 관련 수술 이력이 없으신 분</span>
+      </div>
+      <div class="elig-item">
+        <div class="elig-check">✓</div>
+        <span>체내 금속 삽입물(심박동기 등)이 없으신 분</span>
+      </div>
+      <div class="elig-item">
+        <div class="elig-check">✓</div>
+        <span>일상 활동에 지장이 없는 보행 가능한 분</span>
+      </div>
+      <div class="elig-item">
+        <div class="elig-check">✓</div>
+        <span>KIST L3 연구동(서울 성북구)에 방문 가능하신 분</span>
+      </div>
+      <div class="elig-item">
+        <div class="elig-check">📋</div>
+        <span><strong>신분증 사본</strong> 및 <strong>통장 사본</strong> 지참 필수</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ REWARD ═══ -->
+<section class="reward-section">
+  <div class="container">
+    <div class="section-label">Reward</div>
+    <h2 class="section-title">참여해 주시는 분께 드리는 감사</h2>
+
+    <div class="reward-card">
+      <div class="reward-amount">₩ 50,000</div>
+      <div class="reward-label">참여 완료 시 피험비 지급</div>
+      <p class="reward-note">
+        실험 참여 완료 시 지급 · 소요 시간 약 1.5 ~ 2시간<br>
+        ※ 피험비는 실험 완료 후 약 2개월 이내 지급되며, 행정 절차에 따라 다소 시간이 소요될 수 있습니다.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="section-label">Contact</div>
+    <h2 class="section-title">지금 바로 참여 신청하세요</h2>
+    <p style="font-size:1.1rem; opacity:0.85; line-height:1.8; margin-bottom:0.5rem;">
+      아래 연락처로 편하게 문의해 주세요.<br>
+      연구진이 친절하게 안내해 드리겠습니다.
+    </p>
+
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="label">전화 문의</div>
+        <div class="value">📞 010-6428-6034</div>
+      </div>
+      <div class="contact-item">
+        <div class="label">담당 연구원</div>
+        <div class="value">표성건 연구원</div>
+      </div>
+      <div class="contact-item">
+        <div class="label">실험 장소</div>
+        <div class="value">🏛 KIST L3 연구동<br><span style="font-size:0.85rem;opacity:0.8;">바이오닉스 연구센터</span></div>
+      </div>
+    </div>
+
+    <a href="tel:01064286034" class="cta-bottom">전화로 신청하기 📞</a>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer">
+  <p>본 연구는 기관생명윤리위원회(IRB) 승인을 받아 진행됩니다.</p>
+  <p>한국과학기술연구원(KIST) 바이오닉스 연구센터 · 과학기술연합대학원대학교(UST)</p>
+  <p style="margin-top:0.5rem; opacity:0.6;">© 2026 KIST Bionics Research Center. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
